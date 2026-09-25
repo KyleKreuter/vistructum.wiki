@@ -1,0 +1,6 @@
+- [[Home]]
+- [[Building]]
+- [[Configuration]]
+- [[Commands and Permissions]]
+- [[Plugin API]]
+- [[Contributing]]
