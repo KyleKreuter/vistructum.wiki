@@ -40,6 +40,21 @@ Volumes:
 
 Images contain no secrets. Configure them with environment variables and mounted volumes.
 
+## Releasing
+
+Pushing a version tag publishes a release. The `release` workflow sets the Maven version from the tag, runs `mvn verify`, and attaches the core, UI, and sidecar jars, the resource pack, and `SHA256SUMS` to a GitHub release.
+
+```bash
+git tag -a v1.1.0 -m "Release notes in Markdown"
+git push origin v1.1.0
+```
+
+- The tag annotation becomes the release notes. A lightweight tag gets notes generated from the merged pull requests.
+- A tag with a suffix, such as `v1.1.0-beta.1`, becomes a prerelease. Every other version tag becomes the latest release.
+- `main` stays on a `-SNAPSHOT` version. The release build doesn't commit the tag version.
+- To rebuild an existing tag, run the workflow manually: `gh workflow run release.yml -f tag=v1.1.0`. It replaces the assets of an existing release or draft and publishes it.
+- Model releases use `models-*` tags and don't trigger this workflow.
+
 ## Python (`ml/`)
 
 `ml/` holds model training and the Python reference implementation. The plugins do not need Python at runtime.
