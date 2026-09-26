@@ -10,7 +10,7 @@ The `vistructum-ui` plugin registers `/vis` (alias `/vistructum`).
 | `/vis tp <id>` | Teleports to the finding | not available |
 | `/vis confirm <id>` | Marks the finding as confirmed | same |
 | `/vis falsealarm <id>` | Marks the finding as a false alarm | same |
-| `/vis scan [world\|stop]` | Starts a surface scan or stops all scans | same |
+| `/vis scan [world\|stop]` | Starts a fullscan or stops all scans | same |
 
 | Permission | Default | Grants |
 |---|---|---|

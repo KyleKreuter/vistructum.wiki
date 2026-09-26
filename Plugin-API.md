@@ -50,7 +50,7 @@ Vistructum.get().findings()
 | `preview(id)` | `Optional<Preview>`, a grayscale raster |
 | `previewPng(id)` | `Optional<byte[]>`, a PNG with 4×4 pixels per raster cell |
 
-A `Finding` holds its ID, `Source` (`MASK` for live detection, `FULLSCAN` for surface scans), world, `BlockBox`, score, players, model version, creation time, and an optional `Review`.
+A `Finding` holds its ID, `Source` (`MASK` for live detection, `FULLSCAN` for the fullscan), world, `BlockBox`, score, players, model version, creation time, and an optional `Review`.
 
 `FindingQuery` is an immutable record with builder-style methods: `all()`, `open()`, `world`, `source`, `state` (`ANY`, `OPEN`, `REVIEWED`), `since`, `before(id)`, and `limit` (1 to 500, default 20). Paging uses the ID as cursor: `Page.next()` repeats the query with `before(last id)`, so new findings never shift pages.
 
