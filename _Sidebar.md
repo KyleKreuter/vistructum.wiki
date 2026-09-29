@@ -2,5 +2,6 @@
 - [[Building]]
 - [[Configuration]]
 - [[Commands and Permissions]]
+- [[Web App and Evidence]]
 - [[Plugin API]]
 - [[Contributing]]

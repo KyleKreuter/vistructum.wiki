@@ -14,7 +14,7 @@ Every pull request runs `.github/workflows/build.yml`:
 
 | Job | Runs |
 |---|---|
-| `java` | `mvn package` with all tests |
+| `java` | `mvn package` with all tests, including the web app build |
 | `ml` | `ruff check`, `pytest`, and a small train and export smoke test |
 | `docker` | `docker compose build` |
 
@@ -35,4 +35,4 @@ docker compose build
    ```
 3. Commit the model and the fixtures together.
 
-After the merge, `.github/workflows/models.yml` publishes a `models-<sha>` release. Servers with `models.update: auto` pick it up within `models.check-hours`.
+After the merge, `.github/workflows/models.yml` publishes a `models-<sha>` release. Servers with `updates.auto-update-models: true` install it within `updates.check-hours`. Sidecars need `MODELS_AUTO_UPDATE=true`.
